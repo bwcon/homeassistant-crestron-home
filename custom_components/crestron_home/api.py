@@ -81,6 +81,8 @@ class CrestronHomeAPI:
             raise CrestronHomeAPIError(f"HTTP error during authentication: {err.status}") from err
         except aiohttp.ClientConnectorError as err:
             raise CrestronHomeConnectionError(f"Failed to connect to processor: {err}") from err
+        except CrestronHomeAPIError:
+            raise  # already typed (auth/connection); do not re-wrap as generic
         except Exception as err:
             raise CrestronHomeAPIError(f"Unexpected error during authentication: {err}") from err
 
@@ -133,6 +135,8 @@ class CrestronHomeAPI:
             raise CrestronHomeAPIError(f"HTTP error: {err.status} for {endpoint}") from err
         except aiohttp.ClientConnectorError as err:
             raise CrestronHomeConnectionError(f"Connection error to processor: {err}") from err
+        except CrestronHomeAPIError:
+            raise  # already typed (auth/connection); do not re-wrap as generic
         except Exception as err:
             raise CrestronHomeAPIError(f"Error communicating with Crestron processor: {err}") from err
 
