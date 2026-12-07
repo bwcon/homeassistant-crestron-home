@@ -180,6 +180,11 @@ class CrestronHomeAPI:
         data = await self.request("GET", "/doorlocks")
         return data.get("doorlocks", [])
 
+    async def get_quickactions(self) -> List[Dict[str, Any]]:
+        """Retrieve all quick actions (id, name, roomId; no state)."""
+        data = await self.request("GET", "/quickactions")
+        return data.get("quickActions", [])
+
     async def set_light_state(self, light_id: int, level: int, fade_time: int = 0) -> bool:
         """Set state of a light. level range is 0 (off) to 65535 (max brightness)."""
         payload = {
