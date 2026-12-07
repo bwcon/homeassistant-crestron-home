@@ -7,12 +7,11 @@ from homeassistant.components.binary_sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, LOGGER
-from .coordinator import CrestronHomeDataUpdateCoordinator
+from .coordinator import CrestronHomeDataUpdateCoordinator, room_device_info
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -58,14 +57,10 @@ class CrestronHomeOccupancySensor(CoordinatorEntity[CrestronHomeDataUpdateCoordi
         self._attr_unique_id = f"{DOMAIN}_binary_sensor_occupancy_{device_id}"
         self._attr_device_class = BinarySensorDeviceClass.OCCUPANCY
         
-        if room_name:
-            self._attr_suggested_area = room_name
-
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"processor_{coordinator.api.host}")},
-            name="Crestron Home Processor",
-            manufacturer="Crestron",
-            model="System Processor",
+        # One device per Crestron room; the room name becomes the area
+        self._attr_has_entity_name = bool(room_name)
+        self._attr_device_info = room_device_info(
+            coordinator.api.host, room_id, room_name
         )
 
     @property
@@ -96,14 +91,10 @@ class CrestronHomeDoorSensor(CoordinatorEntity[CrestronHomeDataUpdateCoordinator
         self._attr_unique_id = f"{DOMAIN}_binary_sensor_door_{device_id}"
         self._attr_device_class = BinarySensorDeviceClass.DOOR
         
-        if room_name:
-            self._attr_suggested_area = room_name
-
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"processor_{coordinator.api.host}")},
-            name="Crestron Home Processor",
-            manufacturer="Crestron",
-            model="System Processor",
+        # One device per Crestron room; the room name becomes the area
+        self._attr_has_entity_name = bool(room_name)
+        self._attr_device_info = room_device_info(
+            coordinator.api.host, room_id, room_name
         )
 
     @property

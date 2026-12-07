@@ -9,12 +9,11 @@ from homeassistant.components.climate import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, LOGGER
-from .coordinator import CrestronHomeDataUpdateCoordinator
+from .coordinator import CrestronHomeDataUpdateCoordinator, room_device_info
 
 # ---------------------------------------------------------------------------
 # Mode mappings — HA ↔ Crestron
@@ -118,9 +117,6 @@ class CrestronHomeThermostat(
         self._attr_name = device_data.get("name")
         self._attr_unique_id = f"{DOMAIN}_climate_{device_id}"
 
-        if room_name:
-            self._attr_suggested_area = room_name
-
         # Features — always support target temp + fan mode
         features = (
             ClimateEntityFeature.TARGET_TEMPERATURE
@@ -136,12 +132,10 @@ class CrestronHomeThermostat(
 
         self._attr_supported_features = features
 
-        # DeviceInfo
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"processor_{coordinator.api.host}")},
-            name="Crestron Home Processor",
-            manufacturer="Crestron",
-            model="System Processor",
+        # One device per Crestron room; the room name becomes the area
+        self._attr_has_entity_name = bool(room_name)
+        self._attr_device_info = room_device_info(
+            coordinator.api.host, room_id, room_name
         )
 
     # ----- helpers -----

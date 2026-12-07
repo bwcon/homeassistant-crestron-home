@@ -7,6 +7,7 @@ import aiohttp
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
@@ -23,6 +24,30 @@ from .const import (
     LOGGER,
 )
 from .api import CrestronHomeAPI, CrestronHomeAPIError
+
+
+def room_device_info(host: str, room_id: Optional[int], room_name: str) -> DeviceInfo:
+    """Return the device an entity belongs to: one device per Crestron room.
+
+    Home Assistant assigns areas per device, not per entity. One device per
+    room, with the room name as suggested area, makes Home Assistant put the
+    entities in the matching area and create the area if it does not exist.
+    Entities with no known room stay on the processor device.
+    """
+    if room_name:
+        return DeviceInfo(
+            identifiers={(DOMAIN, f"room_{host}_{room_id}")},
+            name=room_name,
+            manufacturer="Crestron",
+            model="Crestron Home Room",
+            suggested_area=room_name,
+        )
+    return DeviceInfo(
+        identifiers={(DOMAIN, f"processor_{host}")},
+        name="Crestron Home Processor",
+        manufacturer="Crestron",
+        model="System Processor",
+    )
 
 
 class CrestronHomeDataUpdateCoordinator(DataUpdateCoordinator[Dict[str, Any]]):

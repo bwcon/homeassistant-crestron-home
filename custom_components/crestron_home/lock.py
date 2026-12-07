@@ -4,12 +4,11 @@ from typing import Any, Optional
 from homeassistant.components.lock import LockEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, LOGGER
-from .coordinator import CrestronHomeDataUpdateCoordinator
+from .coordinator import CrestronHomeDataUpdateCoordinator, room_device_info
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -58,15 +57,10 @@ class CrestronHomeLock(CoordinatorEntity[CrestronHomeDataUpdateCoordinator], Loc
         self._attr_name = lock_data.get("name")
         self._attr_unique_id = f"{DOMAIN}_lock_{device_id}"
         
-        if room_name:
-            self._attr_suggested_area = room_name
-
-        # Set up DeviceInfo
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"processor_{coordinator.api.host}")},
-            name="Crestron Home Processor",
-            manufacturer="Crestron",
-            model="System Processor",
+        # One device per Crestron room; the room name becomes the area
+        self._attr_has_entity_name = bool(room_name)
+        self._attr_device_info = room_device_info(
+            coordinator.api.host, room_id, room_name
         )
 
     @property
