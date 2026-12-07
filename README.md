@@ -173,6 +173,10 @@ This runs a suite of tests ensuring that the async client wrapper authenticates,
 
 ## Changelog
 
+### v1.3.2
+- Fixed setup failure on Home Assistant 2026.12: `ImportError: cannot import name 'UnitOfTemperature' from 'homeassistant.components.climate'`. The climate platform now imports `UnitOfTemperature` from `homeassistant.const`
+- Added a test that imports every module of the integration against the installed Home Assistant
+
 ### v1.3.1
 - Fixed brand images: icon/logo are now true PNGs at 256 px with @2x variants (previous icons were JPEGs renamed to .png, which Home Assistant rejected and showed a placeholder for)
 
