@@ -14,11 +14,13 @@ An elegant, robust, and local-polling custom integration for Home Assistant that
 ## Features
 
 *   **Zero Controller Deployment**: Communicates entirely via Crestron's official local REST Web API (CWS). No custom SIMPL, SIMPL+, or SIMPL# programs need to be loaded onto the processor.
-*   **Dynamic Room & Device Discovery**: Automatically parses your Crestron Home layout and maps entities to their respective rooms/areas in Home Assistant.
+*   **Rooms as Areas**: Each Crestron Home room becomes a Home Assistant area. If the area does not exist, Home Assistant creates it. Each light, shade, scene, and other entity goes in the area of its room.
+*   **Room Names on Entities**: Entities show the room name as a prefix, for example "Kitchen All On" and "Kitchen Pots". You can tell entities with the same name apart.
 *   **Lights & Dimmers**: Exposes dimmer and switch-type lights with seamless 16-bit to 8-bit brightness scaling (`0-65535` ↔ `0-255`). Optimistic updates ensure near-instant UI reactivity.
 *   **Window Shades**: Exposes shades with position scaling (`0-65535` ↔ `0-100% open`).
 *   **HVAC / Thermostats**: Full climate control including heating/cooling setpoints, system modes (Off, Heat, Cool, Auto), and fan modes (Auto, On). Handles dual setpoints in Auto mode, and converts Crestron's `DeciFahrenheit` (e.g. `720` for `72.0°F`) and `CelsiusHalfDegrees` (e.g. `235` for `23.5°C`) automatically.
 *   **Scenes**: Exposes pre-configured Crestron lighting/shade scenes as native Home Assistant scenes.
+*   **Quick Actions**: Exposes Crestron Home quick actions as Home Assistant scenes. Activate the scene to run the quick action.
 *   **Door Locks**: Supports locking, unlocking, and real-time status reporting.
 *   **Binary Sensors**: Auto-discovers occupancy/motion sensors and door/window contact sensors.
 *   **Diagnostic Sensors**: Exposes light level (illuminance in lux) and battery levels.
