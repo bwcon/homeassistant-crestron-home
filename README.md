@@ -3,7 +3,7 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Component-blue)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-1.3.0-green)
+![Version](https://img.shields.io/badge/version-1.4.0-green)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=bwcon&repository=bwcon%2Fhomeassistant-crestron-home&category=Integration)
 
@@ -172,6 +172,12 @@ This runs a suite of tests ensuring that the async client wrapper authenticates,
 ---
 
 ## Changelog
+
+### v1.4.0
+- Crestron Home rooms now map to Home Assistant areas. Each room becomes one device, and Home Assistant puts that device in the area with the same name. If the area does not exist, Home Assistant creates it
+- Entities in a room now show the room name as a prefix, for example "Kitchen All On" and "Kitchen Pots". Entities with no room keep their plain name
+- Existing installs update in place. Entity IDs, history, and automations do not change
+- Fixed the setup dialog message for a wrong Web API token. It now shows "Authentication failed", not "An unexpected error occurred"
 
 ### v1.3.2
 - Fixed setup failure on Home Assistant 2026.12: `ImportError: cannot import name 'UnitOfTemperature' from 'homeassistant.components.climate'`. The climate platform now imports `UnitOfTemperature` from `homeassistant.const`
