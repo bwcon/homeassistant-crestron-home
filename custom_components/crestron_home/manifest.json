@@ -1,6 +1,7 @@
 {
   "domain": "crestron_home",
   "name": "Crestron Home",
+  "categories": ["hubs_protocols.smart_home_hubs"],
   "codeowners": ["@bwcon"],
   "config_flow": true,
   "dependencies": [],

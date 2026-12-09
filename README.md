@@ -1,11 +1,19 @@
 # Crestron Home Integration for Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Marketplace and HACS badge](https://img.shields.io/badge/Marketplace%20%2F%20HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Component-blue)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Version](https://img.shields.io/badge/version-1.5.0-green)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=bwcon&repository=bwcon%2Fhomeassistant-crestron-home&category=Integration)
+<!-- ha-marketplace:exclude-start -->
+Home Assistant 2026.11 and later:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=bwcon&repository=homeassistant-crestron-home&category=integration)
+
+Home Assistant 2026.10 and earlier, with HACS:
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=bwcon&repository=homeassistant-crestron-home&category=integration)
+<!-- ha-marketplace:exclude-end -->
 
 An elegant, robust, and local-polling custom integration for Home Assistant that bridges **Crestron Home® OS** (R-Series System Processors) with Home Assistant. It exposes your Crestron Home rooms and devices as native Home Assistant entities with high-performance 2-way polling feedback.
 
@@ -29,24 +37,33 @@ An elegant, robust, and local-polling custom integration for Home Assistant that
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### Installation via HACS (Recommended)
+### Installation via the Marketplace (Recommended)
 
-1. Make sure **HACS** is installed and configured in your Home Assistant instance.
-2. Navigate to **HACS** in the Home Assistant sidebar.
-3. Click the **three dots (⋮)** in the top-right corner of the HACS panel and select **Custom repositories**.
-4. In the **Repository** field, paste the URL of this repository: `https://github.com/bwcon/homeassistant-crestron-home`
-5. In the **Category** dropdown, select **Integration**.
-6. Click **Add**.
-7. Find the newly added **Crestron Home Integration for Home Assistant** in HACS, click on it, and click **Download** in the bottom right.
-8. **Restart** Home Assistant to load the custom component.
+For Home Assistant 2026.11 and later. The Marketplace is built into Home Assistant.
+
+1. Click the **Open in Marketplace** badge at the top of this page. As an alternative, open the Marketplace in Home Assistant and search for **Crestron Home**.
+2. Install the integration.
+3. **Restart** Home Assistant.
+
+### Installation via HACS
+
+For Home Assistant 2026.10 and earlier.
+
+1. Make sure that **HACS** is installed in your Home Assistant instance.
+2. Open **HACS** from the Home Assistant sidebar.
+3. Search for **Crestron Home** and select it.
+4. Click **Download**.
+5. **Restart** Home Assistant.
 
 ### Manual Installation
 
 1.  Download the repository.
 2.  Copy the `custom_components/crestron_home/` folder to your Home Assistant configuration directory under the `custom_components/` directory (create it if it does not exist).
 3.  Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ---
 
