@@ -3,7 +3,7 @@
 [![Marketplace and HACS badge](https://img.shields.io/badge/Marketplace%20%2F%20HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Component-blue)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-1.5.0-green)
+![Version](https://img.shields.io/badge/version-1.5.1-green)
 
 <!-- ha-marketplace:exclude-start -->
 Home Assistant 2026.11 and later:
@@ -191,6 +191,12 @@ This runs a suite of tests ensuring that the async client wrapper authenticates,
 ---
 
 ## Changelog
+
+### v1.5.1
+- Added support for the Home Assistant Marketplace, which is built into Home Assistant 2026.11 and later
+- Added the integration category "Smart home hubs" to the manifest, for the Marketplace category filters
+- Added an "Open in Marketplace" link to the README and updated the install steps
+- No change to how the integration operates
 
 ### v1.5.0
 - Crestron Home quick actions now show in Home Assistant as scene entities. Activate the scene to run the quick action
